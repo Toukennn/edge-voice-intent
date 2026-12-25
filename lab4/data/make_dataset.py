@@ -34,6 +34,8 @@ TEMPLATES = {
             "activate the cloud connection of the {device}", "back up the {data} to {cloud}",
             "begin storing {data} online", "let the {device} share its {data} online",
             "go back to sending {data} to {cloud}", "sync the {device} with {cloud}", "put the {data} on {cloud}",
+            "save the {data} online again", "make a copy of the {data} in {cloud}", "get the {data} online again",
+            "keep the {data} in {cloud} too", "start the uploads", "let {cloud} receive the {data} again",
         ],
         "test": [
             "start the cloud upload again", "allow the {device} to transmit {data} to {cloud}",
@@ -51,6 +53,8 @@ TEMPLATES = {
             "pause uploading the {data}", "switch cloud sync off", "deactivate the cloud connection of the {device}",
             "store the {data} locally only", "quit storing {data} online", "don't let the {device} share {data} online",
             "stop syncing the {device} with {cloud}", "keep the {data} local", "no longer upload {data} to {cloud}",
+            "stop saving the {data} online", "do not make a copy of the {data} in {cloud}", "keep the {data} off {cloud}",
+            "keep the {data} here and not in {cloud}", "stop the uploads", "suspend the sending of {data} to {cloud}",
         ],
         "test": [
             "halt the cloud upload", "block the {device} from transmitting {data} to {cloud}",
@@ -68,6 +72,11 @@ TEMPLATES = {
             "make the interval between {data} longer", "add one second to the sampling interval",
             "let more time pass before the next measurement", "read the {device} less often",
             "lower the frequency of the {data}", "sample at a slower pace", "space the {data} further apart",
+            # Same sentences as in decrease_interval, with only the key word changed.
+            "take fewer {data}", "get fewer {data} in the same time", "wait a little more before each reading",
+            "make the wait between {data} one second longer", "read the {device} one second later each time",
+            "add a second to the wait before each reading", "increase the wait before each reading",
+            "make the {device} wait more between {data}", "do fewer checks", "give me {data} less often",
         ],
         "test": [
             "extend the pause between {data} by one second", "collect fewer {data} per minute",
@@ -85,6 +94,11 @@ TEMPLATES = {
             "make the interval between {data} shorter", "remove one second from the sampling interval",
             "let less time pass before the next measurement", "read the {device} more often",
             "raise the frequency of the {data}", "sample at a faster pace", "bring the {data} closer together in time",
+            # Same sentences as in increase_interval, with only the key word changed.
+            "take more {data}", "get more {data} in the same time", "wait a little less before each reading",
+            "make the wait between {data} one second shorter", "read the {device} one second sooner each time",
+            "remove a second from the wait before each reading", "reduce the wait before each reading",
+            "make the {device} wait less between {data}", "do more checks", "give me {data} more often",
         ],
         "test": [
             "cut the pause between {data} by one second", "collect more {data} per minute",
@@ -94,7 +108,7 @@ TEMPLATES = {
             "shorten the measurement period of the {device}",
         ],
     },
-    # Half of these mention the device or the cloud without asking for a supported action.
+    # Many of these mention the device or the cloud without asking for a supported action.
     "unknown": {
         "train": [
             "turn off the {device}", "restart the {device}", "show me the latest {data}",
@@ -108,6 +122,14 @@ TEMPLATES = {
             "tell me a joke", "call my sister", "order a pizza", "open the garage door", "translate this sentence",
             "wake me up at seven", "read my messages", "find a restaurant nearby", "add milk to the shopping list",
             "start the washing machine", "book a train ticket", "close the kitchen window", "lower the heating",
+            # Command words of the four actions, used for something else.
+            "turn off the Bluetooth of the {device}", "turn on the night mode of the {device}", "stop the timer",
+            "stop beeping", "disable the notifications on my phone", "turn off the fan", "switch off the printer",
+            "start a video call", "enable the child lock", "turn on the heating in the bathroom",
+            "upload my photos to {cloud}", "send my holiday pictures to {cloud}", "sync my contacts with my laptop",
+            "increase the font size", "reduce the contrast of the screen", "make the letters on the display bigger",
+            "wait one second", "speed up the video", "count the {data} saved in {cloud}", "stop the vacuum cleaner",
+            "disconnect my headphones", "connect the {device} to my phone", "save this number in my contacts",
         ],
         "test": [
             "reset the {device} to factory settings", "tell me what the {data} mean",
@@ -150,10 +172,10 @@ def make_split(templates, count, label, seen, rng):
 
 
 def main():
-    rng = random.Random(SEED)
     seen = set()
     here = Path(__file__).resolve().parent
     for split, count in (("train", TRAIN_PER_CLASS), ("test", TEST_PER_CLASS)):
+        rng = random.Random(f"{SEED}-{split}")  # editing one split leaves the other unchanged
         rows = []
         for label, templates in TEMPLATES.items():
             rows += make_split(templates[split], count, label, seen, rng)

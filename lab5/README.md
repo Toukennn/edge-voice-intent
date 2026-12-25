@@ -18,6 +18,15 @@ bash profile_all.sh
 It prints latency and RAM for each model. The full reports, with the time spent in every operator,
 are in `profiles/`. For Homework 2 use 100 repetitions: `bash profile_all.sh 100`.
 
+Then check the accuracy on the Pi itself:
+
+```bash
+python check_accuracy.py
+```
+
+This matters for the 8-bit variants. The same Dynamic 8-bit file scored 36.5% on Colab and 75.5% on
+another x86 processor that has VNNI instructions. The Pi is the machine that counts.
+
 ## 3. Results
 
 Latency and RAM must come from the Pi: a laptop processor ranks the variants differently.
@@ -35,3 +44,4 @@ Latency and RAM must come from the Pi: a laptop processor ranks the variants dif
 - Why are the 8-bit files much larger than the 4-bit one? Look at which operators each scheme covers.
 - Which variant is fastest on the Pi, and which operators take most of the time?
 - Does reduced range change anything on an ARM processor?
+- Why does Static INT8 lose accuracy? See section 5 of the notebook.
