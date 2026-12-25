@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+lab3/recordings/
+lab3/*_latency.csv
+*.onnx
