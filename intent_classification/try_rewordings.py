@@ -1,4 +1,4 @@
-"""Lab 4, exercise 2: does the prediction stay the same when the wording changes?
+"""Quick check: does the prediction stay the same when the wording changes?
 
     python try_rewordings.py --model-dir results
 

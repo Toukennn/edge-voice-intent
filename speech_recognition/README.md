@@ -1,65 +1,43 @@
-# Lab 3: speech recognition, cloud vs. edge
+# Speech recognition: cloud vs. edge
 
-Instructions: <https://valentinopeluso.github.io/ECAI27/labs/3-asr.html>
+Two ways to turn a spoken command into text, with the latency of each one.
 
-Run everything on the Raspberry Pi, from this folder. First find the index of the USB microphone:
+| Script | What it does |
+|---|---|
+| `record_audio.py` | Saves one-second WAV files, to check the microphone |
+| `cloud_asr.py` | Sends audio to a Whisper server and logs the round-trip time |
+| `moonshine_asr.py` | Transcribes on the Raspberry Pi and logs first-partial and finalization latency |
+
+## Run
+
+Find the index of the USB microphone, then use it in place of 1:
 
 ```bash
 python -c "import sounddevice as sd; print(sd.query_devices())"
-```
 
-The commands below use index 1: replace it with yours.
-
-## 1. Record audio
-
-```bash
 python record_audio.py --device 1
+python cloud_asr.py --device 1 --url https://<server-address>/predict --seconds 3
+python moonshine_asr.py --device 1
 ```
 
-Saves one-second WAV files in `recordings/`. Play a few back before going on.
+The cloud client works with the LitServe server from the
+[course page](https://valentinopeluso.github.io/ECAI27/labs/3-asr.html). In `4.2-tts_api.py`, set
+`skip_special_tokens=True`, or Whisper's control tokens end up in the transcript.
 
-## 2. Cloud: Whisper on Deepnote
+## Design notes
 
-1. Download `4.2-tts_api.py` and the server notebook from the lab page, and upload both to a private
-   Deepnote project.
-2. In `4.2-tts_api.py`, change `skip_special_tokens=False` to `True`. Otherwise Whisper's control
-   tokens end up in the transcript.
-3. Turn on **Incoming connections**, run the notebook and copy the API address.
-4. On the Pi:
-
-```bash
-python cloud_asr.py --device 1 --url https://<deepnote-address>/predict
-python cloud_asr.py --device 1 --url https://<deepnote-address>/predict --seconds 3
-```
-
-One-second blocks (the lab's setting) cut words in half. Compare them with `--seconds 3`.
-Each run overwrites `cloud_latency.csv`: rename it to keep it.
-
-If "blocks waiting" keeps growing, the cloud is slower than real time.
-
-## 3. Edge: Moonshine
-
-```bash
-python moonshine_asr.py
-```
-
-Add `--device 1` if it listens to the wrong microphone. Results go to `edge_latency.csv`.
+- **The audio callback never waits for the network.** It only puts audio in a queue, and a second thread
+  sends it. With the request inside the callback, a slow server would make the microphone lose audio.
+- **Block length is a trade-off.** One-second blocks answer sooner but cut words in half.
+- **The latencies measure different things.** The cloud round trip starts only after a whole block has
+  been recorded. Moonshine shows partial text while the user is still speaking.
 
 ## Results
 
-Say the same commands in both tests, with nobody else using the Pi.
+Not measured yet.
 
-| | Cloud, 1 s | Cloud, 3 s | Edge (Moonshine) |
+| | Cloud, 1 s blocks | Cloud, 3 s blocks | Moonshine |
 |---|---:|---:|---:|
 | Median round trip (ms) | | | n/a |
 | Median first partial text (ms) | n/a | n/a | |
 | Median finalization (ms) | n/a | n/a | |
-| Transcripts correct (out of 10) | | | |
-
-These latencies do not measure the same thing. The cloud round trip starts only after the whole
-block has been recorded, so the user also waits up to one block. First partial text starts when
-Moonshine detects speech, while the user is still talking.
-
-## Discussion
-
-To write after the measurements: responsiveness, behaviour without a network, privacy, accuracy.

@@ -1,9 +1,9 @@
-"""Lab 4, exercise 3: microphone -> Moonshine -> intent classifier -> device action.
+"""Microphone -> Moonshine -> intent classifier -> device action.
 
     python voice_intent.py              on the Raspberry Pi
     python voice_intent.py --laptop     type commands, simulated sensor, no upload
 
-Uploading uses the Redis database of Lab 2. Set these before starting:
+Readings are uploaded to Redis TimeSeries. Set these before starting:
     export REDIS_HOST=... REDIS_PORT=... REDIS_PASSWORD=...
 Press Ctrl+C to stop.
 """
@@ -17,7 +17,7 @@ import uuid
 
 from intent_classifier import IntentClassifier
 
-# The lab does not give these values. They are the ones Homework 2 uses.
+# Limits of the sampling interval, in seconds.
 MIN_INTERVAL = 1.0
 MAX_INTERVAL = 5.0
 STEP = 1.0

@@ -1,6 +1,6 @@
-"""Lab 3, exercise 2: send microphone audio to Whisper on Deepnote.
+"""Cloud speech recognition: send microphone audio to a Whisper server.
 
-    python cloud_asr.py --device 1 --url https://<deepnote-address>/predict
+    python cloud_asr.py --device 1 --url https://<server-address>/predict
 
 The audio callback only puts blocks in a queue. A second thread sends them, so a
 slow request never blocks the microphone. Press Q + Enter to stop.
@@ -67,7 +67,7 @@ def sender(url, rows):
 def main():
     parser = argparse.ArgumentParser(description="Cloud ASR client.")
     parser.add_argument("--device", type=int, required=True, help="microphone index from sd.query_devices()")
-    parser.add_argument("--url", required=True, help="Deepnote API address, ending in /predict")
+    parser.add_argument("--url", required=True, help="server address, ending in /predict")
     parser.add_argument("--seconds", type=float, default=1.0, help="audio per request (default: 1)")
     args = parser.parse_args()
 

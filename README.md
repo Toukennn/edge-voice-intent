@@ -4,15 +4,7 @@ Voice control for a temperature and humidity monitor, designed to run on a Raspb
 recognition and intent classification run on the device. Only sensor readings go to the cloud, and
 a voice command can stop that too.
 
-```mermaid
-flowchart LR
-    mic([USB microphone]) --> asr[Moonshine<br/>speech recognition]
-    asr -- text --> clf[TinyBERT<br/>ONNX Runtime]
-    clf -- intent --> state[Monitor settings<br/>cloud on/off, interval]
-    dht([DHT-11 sensor]) --> loop[Sensor loop]
-    state --> loop
-    loop -- if cloud is on --> redis[(Redis TimeSeries)]
-```
+![Architecture: microphone to Moonshine to TinyBERT to settings; the sensor loop sends readings to Redis when the cloud is on](docs/architecture.svg)
 
 | Say something like | Intent | Effect |
 |---|---|---|

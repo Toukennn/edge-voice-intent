@@ -1,4 +1,4 @@
-"""Lab 3, exercise 1: record one-second WAV files from the USB microphone.
+"""Record one-second WAV files from the USB microphone.
 
     python record_audio.py --device 1
 

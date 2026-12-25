@@ -1,77 +1,51 @@
-# Lab 4: intent classification
+# Intent classification
 
-Instructions: <https://valentinopeluso.github.io/ECAI27/labs/4-training.html>
+| File | What it does |
+|---|---|
+| `data/make_dataset.py` | Generates the 400 training and 200 test sentences |
+| `training.ipynb` | Fine-tunes TinyBERT, analyses the errors and exports to ONNX |
+| `intent_classifier.py` | Inference with ONNX Runtime |
+| `try_rewordings.py` | Quick check on 20 reworded commands |
+| `voice_intent.py` | The complete pipeline: voice command to device action |
 
-| File | Exercise | Where |
-|---|---|---|
-| `data/make_dataset.py` | 1. Build our training and test sentences | Laptop |
-| `training.ipynb` | 1. Train and export the model | Colab or laptop |
-| `intent_classifier.py` | Shared: text in, intent and confidence out | |
-| `try_rewordings.py` | 2. Check the model on reworded commands | Laptop or Pi |
-| `voice_intent.py` | 3. Voice command to device action | Pi, or laptop with `--laptop` |
+## Train
 
-## Setup
-
-On a laptop, in a virtual environment:
-
-```bash
-pip install -r requirements.txt
-```
-
-The Pi's SD card already has the course packages. If you see
-`'Tokenizer' object has no attribute 'encode'`, `tokenizers` is too new: run the command above.
-
-## Exercise 1: train the model
-
-Open `training.ipynb` in
-[Google Colab](https://colab.research.google.com/github/Toukennn/Voice-Intent-Classifier/blob/main/lab4/training.ipynb)
-or in Jupyter, and run all the cells. It does not need Deepnote.
-
-**The dataset is ours, not the official one.** It follows the lab description (400 training and 200
-test sentences, 5 classes), but accuracies are not comparable with the course's. To use the official
-data, replace `data/train.jsonl` and `data/test.jsonl` and run the notebook again.
-
-The notebook exports three files, which go here:
+Run `training.ipynb` in
+[Google Colab](https://colab.research.google.com/github/Toukennn/edge-voice-intent/blob/main/intent_classification/training.ipynb)
+or in Jupyter. It creates three files, which belong here:
 
 ```text
-lab4/results/
+intent_classification/results/
     intent_classifier.onnx
     tokenizer.json
     labels.json
 ```
 
-The `.onnx` file is not in git because of its size. Share it as a GitHub Release or on a shared drive.
+The `.onnx` file is not in git because of its size.
 
-## Exercise 2: test the model
+## Run
 
 ```bash
+pip install -r requirements.txt
 python try_rewordings.py
+python voice_intent.py --laptop      # typed commands, simulated sensor, no upload
 ```
 
-## Exercise 3: voice control
-
-On a laptop, type commands instead of speaking. The sensor is simulated and nothing is uploaded:
-
-```bash
-python voice_intent.py --laptop
-```
-
-On the Pi, with the DHT-11, the USB microphone and the Redis database from Lab 2:
+On the Raspberry Pi, with a DHT-11 on GPIO 4, a USB microphone and a Redis database with TimeSeries:
 
 ```bash
 export REDIS_HOST=... REDIS_PORT=... REDIS_PASSWORD=...
 python voice_intent.py
 ```
 
-Use a phone hotspot: eduroam blocks Redis. Never write the password in a file in this repository.
+If you see `'Tokenizer' object has no attribute 'encode'`, `tokenizers` is too new: version 1.0 changed
+its interface. `requirements.txt` installs a compatible one.
 
-The interval starts at 2 s and moves in steps of 1 s between 1 and 5 s. The lab does not give these
-values: they are the ones Homework 2 uses.
+## Design notes
 
-## Results
-
-| Command said | Transcript | Intent | Confidence | Correct? |
-|---|---|---|---:|---|
-| | | | | |
-
-When the intent is wrong, check the transcript first: the error may come from Moonshine.
+- **The test set measures new wordings.** Each sentence template is used for training or for testing,
+  never both. A random split would put near-copies of the training sentences in the test set.
+- **Opposite commands come in pairs.** Many `increase_interval` and `decrease_interval` sentences differ
+  by one word, so the model has to look at that word. This helped, but did not solve the problem.
+- **The number of epochs is fixed in advance.** The test set is not used to choose it.
+- **The interval stays between 1 and 5 seconds**, however many commands are given.

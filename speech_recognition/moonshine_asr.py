@@ -1,4 +1,4 @@
-"""Lab 3, exercise 3: streaming speech recognition on the Raspberry Pi.
+"""Edge speech recognition: streaming transcription on the Raspberry Pi.
 
     python moonshine_asr.py
 

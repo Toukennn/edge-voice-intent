@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Lab 5: profile the five variants on the Raspberry Pi with the course script.
-#     ./profile_all.sh [repetitions]      default: 30, as in the lab
+# Profile the five variants on the Raspberry Pi: median latency and memory.
+#     ./profile_all.sh [repetitions]      default: 30
 set -euo pipefail
 cd "$(dirname "$0")"
 

@@ -1,47 +1,29 @@
-# Lab 5: model quantization
+# Quantization
 
-Instructions: <https://valentinopeluso.github.io/ECAI27/labs/5-model-quantization.html>
+Compares four post-training quantization schemes on the intent classifier. The results are in the
+[main README](../README.md#results).
 
 ## 1. Quantize (Colab or laptop)
 
-Lab 4 comes first: `quantization.ipynb` needs the three files in `lab4/results/`. It creates the four
-quantized models in `lab5/results/` and prints the table with accuracy and storage filled in.
+Train the classifier first, then run `quantization.ipynb`. It creates the four models in `results/`,
+measures accuracy and size, and looks for the operators responsible for the static 8-bit loss.
 
-## 2. Profile (Raspberry Pi)
+## 2. Measure (Raspberry Pi)
 
-Copy `lab5/results/` to the Pi, make sure nobody else is using the board, then:
-
-```bash
-bash profile_all.sh
-```
-
-It prints latency and RAM for each model. The full reports, with the time spent in every operator,
-are in `profiles/`. For Homework 2 use 100 repetitions: `bash profile_all.sh 100`.
-
-Then check the accuracy on the Pi itself:
+Copy the repository and `quantization/results/` to the Pi. With nothing else running:
 
 ```bash
-python check_accuracy.py
+bash profile_all.sh 100       # median latency and memory, 100 repetitions
+python check_accuracy.py      # accuracy on this processor
 ```
 
-This matters for the 8-bit variants. The same Dynamic 8-bit file scored 36.5% on Colab and 75.5% on
-another x86 processor that has VNNI instructions. The Pi is the machine that counts.
+`profile_all.sh` downloads the profiling script from the course website. The full reports, with the time
+spent in every operator, are saved in `profiles/`.
 
-## 3. Results
-
-Latency and RAM must come from the Pi: a laptop processor ranks the variants differently.
-
-| Variant | Accuracy (%) | Change vs. FP32 (pp) | Storage (bytes) | Median latency (ms) | RAM (bytes) |
-|---|---:|---:|---:|---:|---:|
-| FP32 | | | | | |
-| 4-bit weight-only | | | | | |
-| Dynamic 8-bit | | | | | |
-| Dynamic 8-bit (reduce range) | | | | | |
-| Static INT8 | | | | | |
-
-## Questions to answer
-
-- Why are the 8-bit files much larger than the 4-bit one? Look at which operators each scheme covers.
-- Which variant is fastest on the Pi, and which operators take most of the time?
-- Does reduced range change anything on an ARM processor?
-- Why does Static INT8 lose accuracy? See section 5 of the notebook.
+| Variant | Median latency (ms) | Memory (bytes) | Accuracy on the Pi (%) |
+|---|---:|---:|---:|
+| FP32 | | | |
+| 4-bit weight-only | | | |
+| Dynamic 8-bit | | | |
+| Dynamic 8-bit, reduced range | | | |
+| Static 8-bit | | | |

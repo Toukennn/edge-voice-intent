@@ -1,10 +1,9 @@
-"""Build our own version of the Lab 4 dataset: 400 training and 200 test sentences, 5 classes.
+"""Build the dataset: 400 training and 200 test sentences, 5 classes.
 
     python make_dataset.py        writes train.jsonl and test.jsonl next to this file
 
-Sentences come from templates with slots, as the lab describes. Each template belongs to only
-one of the two sets, so the test set measures wordings the model has never seen.
-This is NOT the official course dataset, so accuracies are not comparable with it.
+Sentences come from templates with slots. Each template belongs to only one of the two sets,
+so the test set measures wordings the model has never seen.
 """
 
 import json

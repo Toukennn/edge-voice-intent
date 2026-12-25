@@ -1,4 +1,4 @@
-"""Intent classifier shared by the Lab 4 scripts: text in, intent and confidence out."""
+"""ONNX Runtime intent classifier: text in, intent and confidence out."""
 
 import json
 from pathlib import Path
@@ -15,7 +15,7 @@ class IntentClassifier:
         model_dir = Path(model_dir)
         for name in (model_name, "tokenizer.json", "labels.json"):
             if not (model_dir / name).is_file():
-                raise SystemExit(f"Missing {model_dir / name}: copy it from the Lab 4 training notebook.")
+                raise SystemExit(f"Missing {model_dir / name}: create it with training.ipynb.")
         self.labels = json.loads((model_dir / "labels.json").read_text(encoding="utf-8"))
         self.tokenizer = Tokenizer.from_file(str(model_dir / "tokenizer.json"))
         self.session = ort.InferenceSession(str(model_dir / model_name), providers=["CPUExecutionProvider"])

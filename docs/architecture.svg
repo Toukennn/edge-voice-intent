@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 425" width="1000" height="425" role="img" aria-label="A microphone feeds Moonshine speech recognition, then the TinyBERT intent classifier, which changes the monitor settings. The sensor loop reads the DHT-11 and sends readings to Redis when the cloud is on.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect x="1" y="1" width="998" height="423" rx="14" fill="#ffffff" stroke="#d0d7de"/>
+<rect x="190" y="30" width="570" height="365" rx="12" fill="#f4f7fb" stroke="#94a3b8" stroke-dasharray="6 5"/>
+<text x="210" y="58" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#475569">Raspberry Pi 4</text>
+<rect x="24" y="90" width="130" height="76" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="89.0" y="124.0" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#0f172a">Microphone</text>
+<text x="89.0" y="146.0" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#475569">USB</text>
+<rect x="24" y="260" width="130" height="76" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="89.0" y="294.0" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#0f172a">DHT-11</text>
+<text x="89.0" y="316.0" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#475569">sensor</text>
+<rect x="215" y="90" width="200" height="76" rx="10" fill="#e0ecff" stroke="#3b6fd4" stroke-width="1.6"/>
+<text x="315.0" y="124.0" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#0f172a">Moonshine</text>
+<text x="315.0" y="146.0" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#475569">speech recognition</text>
+<rect x="535" y="90" width="200" height="76" rx="10" fill="#e0ecff" stroke="#3b6fd4" stroke-width="1.6"/>
+<text x="635.0" y="124.0" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#0f172a">TinyBERT</text>
+<text x="635.0" y="146.0" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#475569">intent classification</text>
+<rect x="535" y="260" width="200" height="76" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="635.0" y="294.0" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#0f172a">Settings</text>
+<text x="635.0" y="316.0" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#475569">cloud on/off, interval</text>
+<rect x="215" y="260" width="200" height="76" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="315.0" y="294.0" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#0f172a">Sensor loop</text>
+<text x="315.0" y="316.0" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#475569">reads and prints</text>
+<path d="M154 128H213" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M415 128H533" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="474" y="118" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#334155">text</text>
+<path d="M635 166V258" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="646" y="216" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#334155">intent</text>
+<path d="M154 298H213" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M535 298H417" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="476" y="288" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#334155">control</text>
+<rect x="830" y="170" width="146" height="76" rx="10" fill="#e3f5ec" stroke="#2f8f63" stroke-width="1.6"/>
+<text x="903.0" y="204.0" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#0f172a">Redis</text>
+<text x="903.0" y="226.0" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#475569">TimeSeries, cloud</text>
+<path d="M315 336V366H903V248" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="475" y="357" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#334155">readings, if cloud is on</text>
+</svg>

@@ -1,3 +1,3 @@
 numpy
 onnxruntime
-tokenizers<1  # 1.0 removed Tokenizer.encode, which the course scripts also use
+tokenizers<1  # 1.0 removed Tokenizer.encode, used by intent_classifier.py

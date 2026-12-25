@@ -1,6 +1,6 @@
 torch
 transformers
-tokenizers<1  # 1.0 removed Tokenizer.encode, which the course scripts also use
+tokenizers<1  # 1.0 removed Tokenizer.encode, used by intent_classifier.py
 onnx
-onnx_ir  # needed by the 4-bit quantizer in Lab 5, not installed by onnxruntime
+onnx_ir  # needed by the 4-bit quantizer in quantization/, not installed by onnxruntime
 onnxruntime
