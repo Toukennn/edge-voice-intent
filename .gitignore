@@ -225,3 +225,6 @@ __marimo__/
 lab3/recordings/
 lab3/*_latency.csv
 *.onnx
+intent_inference_*.json
+lab4/results.zip
+lab5/quantized.zip

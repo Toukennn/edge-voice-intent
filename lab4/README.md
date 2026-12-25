@@ -4,7 +4,8 @@ Instructions: <https://valentinopeluso.github.io/ECAI27/labs/4-training.html>
 
 | File | Exercise | Where |
 |---|---|---|
-| Training notebook (to be added) | 1. Train and export the model | Deepnote |
+| `data/make_dataset.py` | 1. Build our training and test sentences | Laptop |
+| `training.ipynb` | 1. Train and export the model | Colab or laptop |
 | `intent_classifier.py` | Shared: text in, intent and confidence out | |
 | `try_rewordings.py` | 2. Check the model on reworded commands | Laptop or Pi |
 | `voice_intent.py` | 3. Voice command to device action | Pi, or laptop with `--laptop` |
@@ -20,7 +21,17 @@ pip install -r requirements.txt
 The Pi's SD card already has the course packages. If you see
 `'Tokenizer' object has no attribute 'encode'`, `tokenizers` is too new: run the command above.
 
-Put the three files exported by the training notebook here:
+## Exercise 1: train the model
+
+Open `training.ipynb` in
+[Google Colab](https://colab.research.google.com/github/Toukennn/Voice-Intent-Classifier/blob/main/lab4/training.ipynb)
+or in Jupyter, and run all the cells. It does not need Deepnote.
+
+**The dataset is ours, not the official one.** It follows the lab description (400 training and 200
+test sentences, 5 classes), but accuracies are not comparable with the course's. To use the official
+data, replace `data/train.jsonl` and `data/test.jsonl` and run the notebook again.
+
+The notebook exports three files, which go here:
 
 ```text
 lab4/results/
