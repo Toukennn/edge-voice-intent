@@ -222,9 +222,9 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-lab3/recordings/
-lab3/*_latency.csv
+speech_recognition/recordings/
+speech_recognition/*_latency.csv
 *.onnx
 intent_inference_*.json
-lab4/results.zip
-lab5/quantized.zip
+intent_classification/results.zip
+quantization/quantized.zip
